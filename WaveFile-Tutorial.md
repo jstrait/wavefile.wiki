@@ -7,8 +7,9 @@ The example below shows the preferred way of reading an entire wave file. First 
 Note that when calling `each_buffer()` (and `read()`), the number you pass indicates the number of **_samples_** to read, not the number of **_bytes_**. So, if you call `each_buffer(1024)` on a stereo/16-bit file, then 1024 samples for the left channel will be read, and 1024 samples for the right channel will be read.
 
     require 'wavefile'
-    
-    WaveFile::Reader.new("my_file.wav").each_buffer(4096) do |buffer|
+    include WaveFile 
+
+    Reader.new("my_file.wav").each_buffer(4096) do |buffer|
       puts "Read #{buffer.samples.length} samples."
     end
 
@@ -18,8 +19,9 @@ Note that when calling `each_buffer()` (and `read()`), the number you pass indic
 Alternately, you can manually call `read()` to control exactly how much of the file to read. When doing this, make sure to close the `Reader` when you're done.
 
     require 'wavefile'
+    include WaveFile
     
-    reader = WaveFile::Reader.new("my_file.wav")
+    reader = Reader.new("my_file.wav")
     begin
       while true do
         buffer = reader.read(4096)
@@ -35,9 +37,10 @@ Alternately, you can manually call `read()` to control exactly how much of the f
 It's easy to read sample data out of a file in whatever format you need, regardless of what format is used inside the file. For example, suppose that `my_file.wav` is stereo/16-bit, but you need mono/8-bit. No problem, as shown below.
 
     require 'wavefile'
+    include WaveFile
     
     # Assume my_file.wav is stereo and 16-bit
-    reader = WaveFile::Reader.new("my_file.wav", Format.new(:mono, 8, 44100)).each_buffer do |buffer|
+    reader = Reader.new("my_file.wav", Format.new(:mono, 8, 44100)).each_buffer do |buffer|
       puts "Read #{buffer.samples.length} samples."
     end
 
@@ -45,8 +48,9 @@ It's easy to read sample data out of a file in whatever format you need, regardl
 ### Getting Metadata About a Wave File
 
     require 'wavefile'
+    include WaveFile
     
-    info = WaveFile::Reader.info("my_file.wav")
+    info = Reader.info("my_file.wav")
     puts "Channels:         #{info.channels}"
     puts "Bits per sample:  #{info.bits_per_sample}"
     # Etc...
@@ -55,9 +59,10 @@ It's easy to read sample data out of a file in whatever format you need, regardl
 ### Writing a Wave File
 
     require 'wavefile'
+    include WaveFile
     
-    format = WaveFile::Format.new(:mono, 16, 44100)
-    writer = WaveFile::Writer.new("my_file.wav", format)
+    format = Format.new(:mono, 16, 44100)
+    writer = Writer.new("my_file.wav", format)
     
     # Write a 1 second long 440Hz square wave
     cycle = ([10000] * 50) + ([-10000] * 50)
@@ -74,9 +79,10 @@ It's easy to read sample data out of a file in whatever format you need, regardl
 In this example, the sample data in the file `original.wav` will be written to `copy.wav` as stereo/16-bit with a 44,100Hz sample rate, regardless of what format the sample data in `original.wav` is stored in.
 
     require 'wavefile'
+    include WaveFile
     
-    WaveFile::Writer.new("copy.wav", WaveFile::Format.new(:stereo, 16, 44100) do |writer|
-      WaveFile::Reader.new("original.wav").each_buffer(4096) do |buffer|
+    Writer.new("copy.wav", Format.new(:stereo, 16, 44100) do |writer|
+      Reader.new("original.wav").each_buffer(4096) do |buffer|
         writer.write(buffer)
       end
     end
@@ -85,12 +91,13 @@ In this example, the sample data in the file `original.wav` will be written to `
 ### Appending Wave Files
 
     require 'wavefile'
+    include WaveFile
     
     files_to_append = ["file1.wav", "file2.wav", "file3.wav"]
 
-    WaveFile::Writer.new("append.wav", WaveFile::Format.new(:stereo, 16, 44100) do |writer|
+    Writer.new("append.wav", Format.new(:stereo, 16, 44100) do |writer|
       files_to_append.each do |file_name|
-        WaveFile::Reader.new(file_name).each_buffer(4096) do |buffer|
+        Reader.new(file_name).each_buffer(4096) do |buffer|
           writer.write(buffer)
         end
       end
