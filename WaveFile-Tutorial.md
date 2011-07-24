@@ -58,6 +58,8 @@ It's easy to read sample data out of a file in whatever format you need, regardl
 
 ### Writing a Wave File
 
+The `Writer` object is used to write data to a wave file. The example below shows how to write a basic square wave to a file.
+
     require 'wavefile'
     include WaveFile
     
@@ -66,8 +68,8 @@ It's easy to read sample data out of a file in whatever format you need, regardl
     
     # Write a 1 second long 440Hz square wave
     cycle = ([10000] * 50) + ([-10000] * 50)
+    buffer = Buffer.new(cycle, format)
     220.times do
-      buffer = Buffer.new(cycle, format)
       writer.write(buffer)
     end
     
@@ -77,6 +79,8 @@ It's easy to read sample data out of a file in whatever format you need, regardl
 ### Copying a Wave File to Different Format
 
 In this example, the sample data in the file `original.wav` will be written to `copy.wav` as stereo/16-bit with a 44,100Hz sample rate, regardless of what format the sample data in `original.wav` is stored in.
+
+This example also shows that you can also pass a block to `Writer.new()`, and the `Writer` will automatically be closed when the block exits.
 
     require 'wavefile'
     include WaveFile
