@@ -4,11 +4,11 @@
 
 The example below shows the preferred way of reading an entire wave file. First construct a `Reader` object, then call `each_buffer()` on it. Successive sample buffers will be read from the file and passed to the given block, until all sample data in the file has been read. Finally, the `Reader` will automatically be closed. (Note that this is essentially the same as how `IO.open` works if you pass it a block).
 
-Note that when calling `each_buffer()` (and `read()`), the number you pass indicates the number of **_samples_** to read, not the number of **_bytes_**. So, if you call `each_buffer(1024)` on a stereo/16-bit file, then 1024 samples for the left channel will be read, and 1024 samples for the right channel will be read.
+Note that when calling `each_buffer()` (and `read()`), the number you pass indicates the number of samples to read for **_each channel_**. That is, if you call `each_buffer(1024)` on a stereo/16-bit file, then the returned buffer will contain 1024 samples for the left channel, and 1024 samples for the right channel.
 
     require 'wavefile'
     include WaveFile 
-
+    
     Reader.new("my_file.wav").each_buffer(4096) do |buffer|
       puts "Read #{buffer.samples.length} samples."
     end
