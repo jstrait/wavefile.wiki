@@ -9,7 +9,9 @@ Note that when calling `each_buffer()` (and `read()`), the number you pass indic
     require 'wavefile'
     include WaveFile 
     
-    Reader.new("my_file.wav").each_buffer(4096) do |buffer|
+    SAMPLES_PER_BUFFER = 4096
+
+    Reader.new("my_file.wav").each_buffer(SAMPLES_PER_BUFFER) do |buffer|
       puts "Read #{buffer.samples.length} samples."
     end
 
@@ -21,10 +23,12 @@ Alternately, you can manually call `read()` to control exactly how much of the f
     require 'wavefile'
     include WaveFile
     
+    SAMPLES_PER_BUFFER = 4096
+
     reader = Reader.new("my_file.wav")
     begin
       while true do
-        buffer = reader.read(4096)
+        buffer = reader.read(SAMPLES_PER_BUFFER)
         puts "Read #{buffer.samples.length} samples."
       end
     rescue EOFError
@@ -39,8 +43,10 @@ It's easy to read sample data out of a file in whatever format you need, regardl
     require 'wavefile'
     include WaveFile
     
+    SAMPLES_PER_BUFFER = 4096
+
     # Assume my_file.wav is stereo and 16-bit
-    reader = Reader.new("my_file.wav", Format.new(:mono, 8, 44100)).each_buffer do |buffer|
+    reader = Reader.new("my_file.wav", Format.new(:mono, 8, 44100)).each_buffer(SAMPLES_PER_BUFFER) do |buffer|
       puts "Read #{buffer.samples.length} samples."
     end
 
@@ -85,8 +91,10 @@ This example also shows that you can also pass a block to `Writer.new()`, and th
     require 'wavefile'
     include WaveFile
     
+    SAMPLES_PER_BUFFER = 4096
+
     Writer.new("copy.wav", Format.new(:stereo, 16, 44100) do |writer|
-      Reader.new("original.wav").each_buffer(4096) do |buffer|
+      Reader.new("original.wav").each_buffer(SAMPLES_PER_BUFFER) do |buffer|
         writer.write(buffer)
       end
     end
@@ -97,11 +105,12 @@ This example also shows that you can also pass a block to `Writer.new()`, and th
     require 'wavefile'
     include WaveFile
     
-    files_to_append = ["file1.wav", "file2.wav", "file3.wav"]
+    FILES_TO_APPEND = ["file1.wav", "file2.wav", "file3.wav"]
+    SAMPLES_PER_BUFFER = 4096
 
     Writer.new("append.wav", Format.new(:stereo, 16, 44100) do |writer|
-      files_to_append.each do |file_name|
-        Reader.new(file_name).each_buffer(4096) do |buffer|
+      FILES_TO_APPEND.each do |file_name|
+        Reader.new(file_name).each_buffer(SAMPLES_PER_BUFFER) do |buffer|
           writer.write(buffer)
         end
       end
