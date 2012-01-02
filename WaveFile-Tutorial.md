@@ -1,4 +1,4 @@
-**NOTE:** This document covers the non-yet-released 0.4.0 version of the WaveFile gem. Also, I haven't actually run this code yet, so there may be mistakes.
+**NOTE:** I haven't actually run this code yet, so there may be mistakes.
 
 ### Reading a Wave File (Auto File Close Edition)
 
