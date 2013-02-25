@@ -46,7 +46,7 @@ It's easy to read sample data out of a file in whatever format you need, regardl
     SAMPLES_PER_BUFFER = 4096
 
     # Assume my_file.wav is stereo and 16-bit
-    reader = Reader.new("my_file.wav", Format.new(:mono, 8, 44100)).each_buffer(SAMPLES_PER_BUFFER) do |buffer|
+    reader = Reader.new("my_file.wav", Format.new(:mono, :pcm_8, 44100)).each_buffer(SAMPLES_PER_BUFFER) do |buffer|
       puts "Read #{buffer.samples.length} samples."
     end
 
@@ -69,7 +69,7 @@ The `Writer` object is used to write data to a wave file. The example below show
     require 'wavefile'
     include WaveFile
     
-    format = Format.new(:mono, 16, 44100)
+    format = Format.new(:mono, :pcm_16, 44100)
     writer = Writer.new("my_file.wav", format)
     
     # Write a 1 second long 440Hz square wave
@@ -93,7 +93,7 @@ This example also shows that you can also pass a block to `Writer.new()`, and th
     
     SAMPLES_PER_BUFFER = 4096
 
-    Writer.new("copy.wav", Format.new(:stereo, 16, 44100) do |writer|
+    Writer.new("copy.wav", Format.new(:stereo, :pcm_16, 44100) do |writer|
       Reader.new("original.wav").each_buffer(SAMPLES_PER_BUFFER) do |buffer|
         writer.write(buffer)
       end
@@ -108,7 +108,7 @@ This example also shows that you can also pass a block to `Writer.new()`, and th
     FILES_TO_APPEND = ["file1.wav", "file2.wav", "file3.wav"]
     SAMPLES_PER_BUFFER = 4096
 
-    Writer.new("append.wav", Format.new(:stereo, 16, 44100) do |writer|
+    Writer.new("append.wav", Format.new(:stereo, :pcm_16, 44100) do |writer|
       FILES_TO_APPEND.each do |file_name|
         Reader.new(file_name).each_buffer(SAMPLES_PER_BUFFER) do |buffer|
           writer.write(buffer)
