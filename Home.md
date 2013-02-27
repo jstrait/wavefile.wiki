@@ -1,8 +1,3 @@
-Welcome to the wavefile wiki!
+[[WaveFile Tutorial]] - Some examples of how to use this gem
 
-[[WaveFile Tutorial]]
-
-Technical References
-====================
-
-[[Wave File Format References]]
+[[Wave File Format References]] - Links to documents that describe the Wave file format
