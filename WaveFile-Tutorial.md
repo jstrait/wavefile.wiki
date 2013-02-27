@@ -1,4 +1,4 @@
-### Reading a Wave File (Auto File Close Edition)
+### Reading a Wave File With a Block (Automatic File Closing Edition)
 
 The example below shows the preferred way of reading an entire wave file. First construct a `Reader` object, then call `each_buffer()` on it. Successive sample buffers will be read from the file and passed to the given block, until all sample data in the file has been read. Finally, the `Reader` will automatically be closed. (Note that this is essentially the same as how `IO.open` works if you pass it a block).
 
